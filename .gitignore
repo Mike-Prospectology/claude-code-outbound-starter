@@ -1,0 +1,20 @@
+# Secrets: deny every .env variant, then re-admit the example.
+# (A rule that only names ".env" misses backups like ".env.bak" full of live keys.)
+.env*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Lead data lives in the database, never in git: it carries real names and emails.
+*.csv
+*.xlsx
+data/
+exports/
+runs/
+backups/
+
+# Machine-local
+.claude/settings.local.json
+.DS_Store
+*.log
